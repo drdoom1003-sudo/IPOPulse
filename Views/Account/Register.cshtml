@@ -1,0 +1,185 @@
+﻿@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    body {
+        background-image: url('/images/HomepageBg.jpg');
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        background-attachment: fixed; /* keeps BG full even while scrolling */
+        overflow-x: hidden;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 800px;
+        padding: 35px 30px;
+        background: rgba(0, 0, 0, 0.75);
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.65);
+        backdrop-filter: blur(6px);
+        animation: fadeIn 0.8s ease;
+    }
+
+    h2 {
+        text-align: center;
+        color: #4cd137; /* neon accent */
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: 600;
+        color: #4cd137;
+    }
+
+    .form-control, .form-select {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: #fff;
+        border-radius: 8px;
+        padding: 10px;
+        transition: 0.3s ease-in-out;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #4cd137;
+        box-shadow: 0 0 8px rgba(76, 209, 55, 0.7);
+        background: rgba(255,255,255,0.18);
+        color: #fff;
+    }
+
+    .btn-accent {
+        width: 100%;
+        background-color: #4cd137;
+        color: #000;
+        border: none;
+        padding: 10px 0;
+        font-weight: 700;
+        border-radius: 8px;
+        transition: 0.25s ease-in-out;
+        margin-top: 10px;
+    }
+
+    .btn-accent:hover {
+        background-color: #5cff48;
+        transform: translateY(-2px);
+        box-shadow: 0 0 12px rgba(92,255,72,0.7);
+    }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: 3px;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Wrapper prevents layout issues */
+    .select-wrapper {
+        position: relative;
+    }
+
+        /* The select dropdown */
+        .select-wrapper select {
+            background-color: #000; /* black background */
+            color: #4cd137; /* your green accent */
+            border: 1px solid #4cd137;
+            padding-right: 40px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Green custom arrow */
+        .select-wrapper::after {
+            font-size: 14px;
+            color: #4cd137;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Dropdown list items */
+        .select-wrapper select option {
+            background-color: #000;
+            color: #4cd137;
+        }
+
+</style>
+
+<div class="register-card">
+
+    <h2>Create Your Account</h2>
+
+    <form asp-action="Register" method="post">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+        <div class="mb-3">
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Contact"></label>
+            <input asp-for="Contact" class="form-control" />
+            <span asp-validation-for="Contact" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 select-wrapper">
+            <label asp-for="AgeGroup" class="form-label"></label>
+
+            <select asp-for="AgeGroup" class="form-select">
+                <option value="">Select Age Group</option>
+                <option value="0-20">0-20</option>
+                <option value="20-40">20-40</option>
+                <option value="40-60">40-60</option>
+                <option value="60+">60+</option>
+            </select>
+
+            <span asp-validation-for="AgeGroup" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" type="password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword" type="password" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-accent">Register</button>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
